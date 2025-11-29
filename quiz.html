@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  
+</body>
+</html><script>// -------------------------------
+// COMBINED QUIZ (TEXT + MCQ + TIMER)
+// -------------------------------
+
+// 5 TEXT QUESTIONS
+const textQuestions = [
+  { question: "What is the capital of India?", answer: "new delhi" },
+  { question: "Which language is used to style web pages?", answer: "css" },
+  { question: "What does JS stand for?", answer: "javascript" },
+  { question: "Which HTML tag is used to create a link?", answer: "a" },
+  { question: "What is 2 + 2?", answer: "4" }
+];
+
+// 2 MCQ QUESTIONS (with timer)
+const mcqQuestions = [
+  {
+    question: "Which language is used to style web pages?",
+    options: ["A) HTML", "B) CSS", "C) Python", "D) Java"],
+    answer: "b"
+  },
+  {
+    question: "Which HTML tag is used to add a hyperlink?",
+    options: ["A) <div>", "B) <link>", "C) <a>", "D) <p>"],
+    answer: "c"
+  }
+];
+
+// TIMER FUNCTION FOR MCQ
+function askWithTimer(fullQuestion, correctAnswer, timeLimit = 10) {
+  return new Promise(resolve => {
+    let answered = false;
+
+    // Start countdown timer
+    const timer = setTimeout(() => {
+      if (!answered) {
+        alert("⏳ Time's up!");
+        resolve(false);
+      }
+    }, timeLimit * 1000);
+
+    const userInput = prompt(fullQuestion);
+
+    // User answered early
+    if (!answered) {
+      answered = true;
+      clearTimeout(timer);
+
+      if (userInput === null) {
+        resolve(false);
+      } else {
+        resolve(userInput.toLowerCase().trim() === correctAnswer);
+      }
+    }
+  });
+}
+
+// -------------------------------
+// RUN FULL QUIZ
+// -------------------------------
+async function runFullQuiz() {
+  let score = 0;
+
+  alert("📘 Welcome to the Combined Quiz!\n• First: 5 text questions\n• Then: 2 MCQ questions with a 10-second timer");
+
+  // ---------------- TEXT QUESTIONS ----------------
+  for (let i = 0; i < textQuestions.length; i++) {
+    const q = textQuestions[i];
+
+    let userInput = prompt(`Text Question ${i + 1}/5:\n${q.question}`);
+
+    if (userInput === null) userInput = "";
+
+    const normalized = userInput.toLowerCase().trim();
+
+    if (normalized === q.answer) {
+      alert("Correct ✅");
+      score++;
+    } else {
+      alert(`Wrong ❌\nCorrect answer: ${q.answer}`);
+    }
+  }
+
+  // ---------------- MCQ QUESTIONS (WITH TIMER) ----------------
+  for (let i = 0; i < mcqQuestions.length; i++) {
+    const q = mcqQuestions[i];
+
+    const fullQuestion =
+      `MCQ Question ${i + 1}/2:\n${q.question}\n\n` +
+      q.options.join("\n") +
+      `\n\n⏳ You have 10 seconds.\nEnter (a, b, c, or d):`;
+
+    const isCorrect = await askWithTimer(fullQuestion, q.answer);
+
+    if (isCorrect) {
+      alert("Correct ✅");
+      score++;
+    } else {
+      alert(`Wrong ❌\nCorrect answer: ${q.answer.toUpperCase()}`);
+    }
+  }
+
+  // ---------------- FINAL SCORE ----------------
+  alert(`🎉 Quiz Finished!\nYour final score is: ${score}/7`);
+}
+
+// Start the quiz
+runFullQuiz();</script>
